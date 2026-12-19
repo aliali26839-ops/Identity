@@ -1,0 +1,174 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated Google user profile metadata and sync status for Mustamsakat app.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "The authenticated Firebase Auth UID."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User display name from Google account."
+        },
+        "email": {
+          "type": "string",
+          "description": "User email address from Google account."
+        },
+        "photoUrl": {
+          "type": "string",
+          "description": "Optional profile avatar URL."
+        },
+        "vaultDocCount": {
+          "type": "integer",
+          "description": "Count of archived documents in the user's vault."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the profile was created (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the profile was last updated (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CloudVaultRecord": {
+      "title": "CloudVaultRecord",
+      "description": "Cloud-synced metadata record of an Iraqi official document or custom specification belonging to a user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "memberName": {
+          "type": "string",
+          "description": "Family member name who owns the document."
+        },
+        "docSpecId": {
+          "type": "string",
+          "description": "Specification ID of the document."
+        },
+        "docTitle": {
+          "type": "string",
+          "description": "Arabic title of the document."
+        },
+        "categoryName": {
+          "type": "string",
+          "description": "Official category key."
+        },
+        "widthMm": {
+          "type": "number",
+          "description": "Physical width in millimeters."
+        },
+        "heightMm": {
+          "type": "number",
+          "description": "Physical height in millimeters."
+        },
+        "twoSided": {
+          "type": "boolean",
+          "description": "Whether the document is two-sided."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional notes or document number."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation server timestamp (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update server timestamp (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "memberName",
+        "docSpecId",
+        "docTitle",
+        "categoryName",
+        "widthMm",
+        "heightMm",
+        "twoSided",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AiGenerationRecord": {
+      "title": "AiGenerationRecord",
+      "description": "Cloud-synced history record of an AI image generation or edit performed with gemini-nano-banana-2.1.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "prompt": {
+          "type": "string",
+          "description": "Text prompt used to generate or edit the image."
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["create", "edit"],
+          "description": "Whether the operation was text-to-image ('create') or image-to-image ('edit')."
+        },
+        "modelName": {
+          "type": "string",
+          "description": "AI model identifier (gemini-nano-banana-2.1)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation server timestamp (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update server timestamp (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "prompt",
+        "mode",
+        "modelName",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "Stores authenticated user profile and sync metadata."
+    },
+    "/users/{userId}/vault_records/{recordId}": {
+      "schema": {
+        "$ref": "#/entities/CloudVaultRecord"
+      },
+      "description": "Stores cloud-synced metadata of saved Iraqi documents per user."
+    },
+    "/users/{userId}/ai_generations/{genId}": {
+      "schema": {
+        "$ref": "#/entities/AiGenerationRecord"
+      },
+      "description": "Stores cloud-synced AI image generation and editing prompt history per user."
+    }
+  }
+}

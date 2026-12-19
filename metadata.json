@@ -1,0 +1,10 @@
+{
+  "name": "هويتي",
+  "description": "تطبيق عراقي متكامل لمسح وقص وترتيب المستمسكات والهويات وجواز السفر بالمقاسات الرسمية على ورق جاهز للطباعة مع حافظة عائلية محلية",
+  "requestFramePermissions": [
+    "camera"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

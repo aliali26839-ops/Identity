@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name">هويتي</string>
+    <string name="sub_title">صوّر هويتك ومستمسكاتك ورتّبها بمقاساتها الرسمية على ورقة جاهزة للطباعة</string>
+    <string name="new_sheet">إنشاء ورقة مستمسكات</string>
+    <string name="new_sheet_sub">ورقة بيضاء جاهزة للترتيب بالمليمتر</string>
+    <string name="digital_vault">الحافظة الرقمية والعائلة</string>
+    <string name="digital_vault_sub">أرشيف المستمسكات المحفوظة حسب أفراد العائلة والتصنيف</string>
+    <string name="quick_templates">قوالب المعاملات الجاهزة</string>
+    <string name="quick_templates_sub">تجهيز معاملة رسمية كاملة بضغطة واحدة</string>
+    <string name="custom_sizes">المقاسات والتصنيفات الرسمية</string>
+    <string name="custom_sizes_sub">استعراض المقاسات العراقية أو إضافة قياس مخصص بالمليمتر</string>
+    <string name="about_us">من نحن</string>
+    <string name="about_us_sub">عن التطبيق ومعلومات التواصل</string>
+</resources>
